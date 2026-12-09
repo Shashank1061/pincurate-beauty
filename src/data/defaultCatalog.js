@@ -10,9 +10,9 @@ export const DEFAULT_SETTINGS = {
 
 export const BOARDS = [
   { id: 'all', name: 'All Beauty Finds', shortName: 'All Finds', coverImage: './images/beauty-foxtale.webp', description: 'Beauty and personal-care finds from Amazon India.' },
-  { id: 'sunscreen', name: 'Sunscreen Edit', shortName: 'Sunscreen', coverImage: './images/beauty-minimalist-spf.webp', description: 'Daily SPF picks and outdoor formulas.' },
-  { id: 'cleansers', name: 'Cleansers', shortName: 'Cleansers', coverImage: './images/beauty-cleanser.webp', description: 'Face washes and gentle cleansing options.' },
-  { id: 'serums', name: 'Serums & Actives', shortName: 'Serums', coverImage: './images/beauty-serum.webp', description: 'Ingredient-led serum picks.' },
+  { id: 'sunscreen', name: 'Sunscreens', shortName: 'Sunscreens', coverImage: './images/beauty-minimalist-spf.webp', description: 'Daily SPF picks and outdoor formulas.' },
+  { id: 'cleansers', name: 'Face Cleansers', shortName: 'Face Cleansers', coverImage: './images/beauty-cleanser.webp', description: 'Face washes and gentle cleansing options.' },
+  { id: 'serums', name: 'Serums', shortName: 'Serums', coverImage: './images/beauty-serum.webp', description: 'Ingredient-led serum picks.' },
   { id: 'moisturisers', name: 'Moisturisers', shortName: 'Moisturisers', coverImage: './images/beauty-moisturizer.webp', description: 'Hydration and barrier-care options.' },
   { id: 'haircare', name: 'Haircare', shortName: 'Haircare', coverImage: './images/beauty-hairserum.webp', description: 'Hair finishing and care essentials.' },
 ];

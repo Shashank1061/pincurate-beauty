@@ -12,7 +12,7 @@ export default function HeroSection({
   onOpenStudio,
 }) {
   const quickTags = [
-    { label: '#Sunscreen', boardId: 'sunscreen' },
+    { label: '#Sunscreens', boardId: 'sunscreen' },
     { label: '#Cleansers', boardId: 'cleansers' },
     { label: '#Serums', boardId: 'serums' },
     { label: '#Moisturisers', boardId: 'moisturisers' },
