@@ -76,3 +76,23 @@ src/data/defaultCatalog.js   your catalog (exported by the studio)
 src/utils/affiliate.js   ASIN parsing, tagged Amazon links, Pin links
 plugins/seo.js           sitemap, robots, JSON-LD, /p/<id>/ share pages
 ```
+
+## Live product admin (Supabase)
+
+The live admin is available at `https://YOUR-SITE/#admin`. It replaces the old browser-only draft workflow with a shared catalogue: product changes are saved to Supabase and appear on the public storefront without editing source files or rebuilding the site.
+
+### One-time setup
+
+1. Create a Supabase project at https://supabase.com/.
+2. In **Authentication → Users**, create one administrator user with your email and a strong password. Disable public sign-ups in **Authentication → Settings** so visitors cannot create accounts.
+3. In **Storage**, create a bucket named `product-images` and set it to **Public** (visitors need to display the uploaded product photos).
+4. Open **SQL Editor**, copy `supabase/setup.sql`, replace every occurrence of `admin@example.com` with the exact administrator email, and run it.
+5. In **Project Settings → API**, copy the Project URL and the publishable/anon key. Never put a `service_role` or secret key in the website.
+6. In Netlify → Site configuration → Environment variables, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` with those values. Trigger a fresh deploy.
+7. Open `/#admin`, sign in with the admin user, and click **Publish starter products** once. After that, additions, edits, image uploads and deletions are saved to the shared cloud catalogue.
+
+The SQL policies allow public read access to product records and public image viewing, but restrict product writes and image uploads/deletes to the single email configured in the SQL policies. Keep public sign-ups disabled and do not expose a Supabase service-role key in Vite environment variables.
+
+### Existing local Pin & Product Studio
+
+The old `/#studio` tool remains available for local Pinterest graphic creation. It is a browser-local draft/export tool; use `/#admin` for live catalogue changes that visitors should see.

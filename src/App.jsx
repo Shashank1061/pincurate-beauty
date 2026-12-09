@@ -8,6 +8,8 @@ import ProductModal from './components/ProductModal';
 import SavedDrawer from './components/SavedDrawer';
 import Footer from './components/Footer';
 import { isCreatorMode } from './config';
+import AdminDashboard from './components/AdminDashboard';
+import { cloudCatalogConfigured, getProducts } from './lib/cloudCatalog';
 import {
   BOARDS,
   DEFAULT_PRODUCTS,
@@ -67,6 +69,7 @@ function loadDraft(creatorMode) {
 }
 
 export default function App() {
+  const [adminRoute, setAdminRoute] = useState(() => window.location.hash === '#admin');
   const [creatorMode] = useState(() => isCreatorMode());
   const [draft] = useState(() => loadDraft(creatorMode));
   const [settings, setSettings] = useState(() => draft?.settings ?? DEFAULT_SETTINGS);
@@ -83,6 +86,26 @@ export default function App() {
     tab: 'products',
     pinProductId: null,
   });
+
+  // Private admin route is protected by Supabase authentication.
+  useEffect(() => {
+    const syncRoute = () => setAdminRoute(window.location.hash === '#admin');
+    window.addEventListener('hashchange', syncRoute);
+    return () => window.removeEventListener('hashchange', syncRoute);
+  }, []);
+
+  // When cloud catalogue is configured, use it as the shared source of truth.
+  // The bundled starter catalogue remains the fallback until the owner publishes it.
+  useEffect(() => {
+    if (!cloudCatalogConfigured) return;
+    let cancelled = false;
+    getProducts().then((remoteProducts) => {
+      if (!cancelled && remoteProducts.length) setProducts(remoteProducts);
+    }).catch(() => {
+      // Keep the bundled catalogue visible if cloud service is temporarily unavailable.
+    });
+    return () => { cancelled = true; };
+  }, []);
 
   // Shoppers only persist their wishlist. Catalog edits are a creator-only local draft.
   useEffect(() => {
@@ -230,6 +253,8 @@ export default function App() {
   }, [products]);
 
   const activeBoardObj = BOARDS.find((b) => b.id === activeBoard) || BOARDS[0];
+
+  if (adminRoute) return <AdminDashboard />;
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#1F1B18]">
