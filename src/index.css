@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-ivory: #FAF7F2;
+  --color-cream: #F3EDE3;
+  --color-terracotta: #C45C3E;
+  --color-terracotta-dark: #A5472C;
+  --color-sage: #6B7B66;
+  --color-espresso: #1F1B18;
+  --color-taupe: #6E655E;
+  --color-sand: #E6DDD0;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FAF7F2;
+    color: #1F1B18;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Pinterest-style CSS Masonry Columns */
+.pinterest-masonry {
+  column-count: 1;
+  column-gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .pinterest-masonry {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pinterest-masonry {
+    column-count: 3;
+  }
+}
+
+@media (min-width: 1280px) {
+  .pinterest-masonry {
+    column-count: 4;
+  }
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+}
+
+/* Subtle paper grain overlay for editorial warmth */
+.editorial-grain {
+  background-image: radial-gradient(rgba(31, 27, 24, 0.03) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Hide scrollbars on horizontal board strips while keeping swipeability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Visible keyboard focus everywhere (inputs also get a border highlight). */
+a:focus-visible,
+button:focus-visible,
+[role="dialog"]:focus-visible {
+  outline: 2px solid var(--color-terracotta);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
